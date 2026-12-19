@@ -12,6 +12,8 @@ use UnexpectedValueException;
 final class InvalidControl extends UnexpectedValueException
 {
     /**
+     * Creates an exception identifying the component and the incompatible result type.
+     *
      * @param string $component Semantic component name whose definition misbehaved.
      * @param string $type Type actually returned by the definition.
      */

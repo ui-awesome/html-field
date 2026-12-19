@@ -39,8 +39,8 @@
         <rect class="box-bg" x="16" y="416" width="588" height="84" rx="6"/>
         <rect x="16" y="416" width="4" height="84" fill="#1f883d"/>
         <text class="title" x="32" y="442">Per-Property Configuration</text>
-        <text class="content" x="32" y="466">Form model field configs configure the field and its control</text>
-        <text class="content" x="32" y="484">User configuration remains the final override layer</text>
+        <text class="content" x="32" y="466">The model configures the final control once per render</text>
+        <text class="content" x="32" y="484">Per-property settings override model binding</text>
     </g>
     <g>
         <rect class="box-bg" x="16" y="516" width="588" height="84" rx="6"/>

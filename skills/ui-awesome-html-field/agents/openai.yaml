@@ -1,0 +1,5 @@
+---
+interface:
+  display_name: "UI Awesome HTML Field"
+  short_description: "Bind form models and render immutable PHP fields"
+  default_prompt: "Use $ui-awesome-html-field to bind an email field and verify its label, hint and errors."

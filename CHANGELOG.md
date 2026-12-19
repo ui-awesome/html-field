@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix: preserve escaped label text and render controls once when label enclosure is enabled or the label is omitted.
 - fix: merge hint description IDs only for emitted hint elements while preserving explicit field and model overrides.
 - feat: add `FieldComponentName` identifiers and select native form-model metadata for the corrected dependency family.
+- chore: align repository tooling, CI, documentation and AI assistance with the organization standard.
 
 ## 0.1.0 July 31, 2026
 

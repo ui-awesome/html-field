@@ -12,6 +12,8 @@ use InvalidArgumentException;
 final class AttributeNotSet extends InvalidArgumentException
 {
     /**
+     * Creates an exception identifying the missing form model property.
+     *
      * @param string $property Name of the missing form model property.
      */
     public function __construct(string $property)
