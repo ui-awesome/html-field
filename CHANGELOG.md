@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.1.1 Under development
+## 0.2.0 Under development
 
 - chore: remove scaffold tooling and tailor HTML Field support metadata and checks to PHP Forge conventions with tagged CI pins.
 - fix: encode model error text once and require html-helper `^0.7.3` for supported rendering paths.
@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix: preserve escaped label text and render controls once when label enclosure is enabled or the label is omitted.
 - fix: merge hint description IDs only for emitted hint elements while preserving explicit field and model overrides.
 - feat: add `FieldComponentName` identifiers and select native form-model metadata for the corrected dependency family.
+- chore!: align repository tooling, CI, documentation and AI assistance with the organization standard.
 
 ## 0.1.0 July 31, 2026
 

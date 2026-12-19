@@ -12,6 +12,8 @@ use InvalidArgumentException;
 final class ControlNotFound extends InvalidArgumentException
 {
     /**
+     * Creates an exception identifying the component without a registered control.
+     *
      * @param string $component Semantic component name without a registered control.
      */
     public function __construct(string $component)

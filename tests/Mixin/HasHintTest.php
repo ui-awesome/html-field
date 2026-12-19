@@ -122,7 +122,8 @@ final class HasHintTest extends TestCase
 
         $this->expectException(TypeError::class);
         $this->expectExceptionMessage(
-            'class@anonymous(): Argument #1 ($value) must be of type UnitEnum|false, string given',
+            (PHP_VERSION_ID >= 80600 ? $instance::class . '::hintTag()' : 'class@anonymous()')
+            . ': Argument #1 ($value) must be of type UnitEnum|false, string given',
         );
 
         $reflectionMethod->invoke($instance, 'div');

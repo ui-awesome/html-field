@@ -51,6 +51,8 @@ final readonly class ControlFactory implements ComponentFactoryInterface
     private array $definitions;
 
     /**
+     * Creates a factory with the default controls and the supplied definitions.
+     *
      * @param array<array-key, mixed> $definitions Control classes or context-aware closures replacing or extending the
      * defaults. Definitions are validated and normalized when the factory is constructed.
      *

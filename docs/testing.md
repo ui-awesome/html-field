@@ -1,15 +1,28 @@
 # Testing
 
-This package provides a consistent set of [Composer](https://getcomposer.org/) scripts for local validation.
+This package provides [Composer](https://getcomposer.org/) scripts for local validation.
 
 Tool references:
 
+- [actionlint](https://github.com/rhysd/actionlint) for GitHub Actions workflows.
+- [Codecov](https://codecov.io/github/ui-awesome/html-field) for coverage reports.
+- [codespell](https://github.com/codespell-project/codespell) for spelling checks.
 - [Composer Require Checker](https://github.com/maglnet/ComposerRequireChecker) for dependency definition checks.
 - [Easy Coding Standard (ECS)](https://github.com/easy-coding-standard/easy-coding-standard) for coding standards.
+- [EditorConfig Checker](https://github.com/editorconfig-checker/editorconfig-checker) for EditorConfig compliance.
+- [Gitleaks](https://github.com/gitleaks/gitleaks) for secret scanning.
 - [Infection](https://infection.github.io/) for mutation testing.
+- [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) for Markdown linting.
+- [OpenSSF Scorecard](https://github.com/ossf/scorecard) for repository security checks.
 - [PHPStan](https://phpstan.org/) for static analysis.
 - [PHPUnit](https://phpunit.de/) for unit tests.
+- [Prettier](https://prettier.io/) for Markdown and YAML formatting.
 - [Rector](https://github.com/rectorphp/rector) for automated refactoring.
+- [ShellCheck](https://www.shellcheck.net/) for shell scripts in workflows.
+- [Stryker Dashboard](https://dashboard.stryker-mutator.io/reports/github.com/ui-awesome/html-field/main) for mutation
+  reports.
+- [yamllint](https://github.com/adrienverge/yamllint) for YAML linting.
+- [zizmor](https://github.com/zizmorcore/zizmor) for GitHub Actions security audits.
 
 ## Automated refactoring (Rector)
 
@@ -61,6 +74,28 @@ Run mutation testing with static analysis enabled.
 composer mutation-static
 ```
 
+## Repository quality checks
+
+CI runs actionlint, codespell, EditorConfig Checker, markdownlint-cli2, Prettier and yamllint through the shared
+[yii2-framework/actions](https://github.com/yii2-framework/actions) quality workflow, at the version pinned in
+`.github/workflows/quality.yml`. Each tool uses the default configuration stored beside its action in that repository.
+
+`.editorconfig` covers charset, line endings, indentation and trailing whitespace only. Prettier takes the remaining
+rules from the shared
+[`actions/prettier/quality.json`](https://github.com/yii2-framework/actions/blob/main/actions/prettier/quality.json):
+Markdown wraps prose at 120 columns (`proseWrap: always`), and `CHANGELOG.md` keeps its line breaks. To check formatting
+before pushing, pass a copy of that file to Prettier.
+
+```bash
+prettier --check --config /path/to/quality.json '**/*.md' '**/*.{yml,yaml}'
+```
+
+Make actionlint and ShellCheck available on `PATH` to lint workflows locally.
+
+```bash
+composer actionlint
+```
+
 ## Static analysis (PHPStan)
 
 Run static analysis.
@@ -77,45 +112,20 @@ Run the full test suite.
 composer tests
 ```
 
-## Repository quality checks
-
-Make the CLI tools used by the shared PHP Forge quality workflow available on `PATH`: actionlint with ShellCheck,
-codespell, EditorConfig Checker, markdownlint-cli2, Prettier, and yamllint.
-
-```bash
-composer quality
-```
-
-Each check also has its own script.
-
-```bash
-composer actionlint
-composer codespell
-composer editorconfig-checker
-composer markdownlint
-composer prettier
-composer yamllint
-```
-
-Linter configuration lives in `.github/linters`. Prettier uses its default configuration without repository-specific
-configuration or ignore files. Literal HTML output examples have targeted `prettier-ignore` comments to preserve their
-contents. CI uses the same configuration choices; tool versions can differ locally.
-
 ## Workflow security checks
 
-Make zizmor and Gitleaks available on `PATH`. Run both checks with the same pedantic persona and Gitleaks configuration
-used by CI.
+The [shared security workflow](https://github.com/yii2-framework/actions/blob/v2.0.10/.github/workflows/security.yml)
+runs zizmor in pedantic mode. Gitleaks uses its default rules and runs in CI only when `GITLEAKS_LICENSE` is available.
+
+Make zizmor available on `PATH` to audit the workflows locally with the same persona.
 
 ```bash
-composer security
-```
-
-Each tool also has its own script. Zizmor uses GitHub API access for online audits; an explicit offline check is available.
-
-```bash
+composer zizmor
 composer zizmor -- --offline
-composer gitleaks
 ```
+
+The separate [Scorecard workflow](../.github/workflows/scorecard.yml) requests publication on pushes to `main`, branch
+protection rule events and the weekly schedule. Local checks cannot confirm publication.
 
 Report hosted CI execution and its PHP/OS matrix separately from local checks. Keep generated maintainer reports in
 ignored `internal/`.
