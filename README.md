@@ -38,11 +38,10 @@
 ### Installation
 
 ```bash
-composer require ui-awesome/html-field:^0.1
+composer require ui-awesome/html-field:^0.2
 ```
 
-The examples describe this checkout. Version `0.1.0` predates `FieldComponentName` and the explicit clearing behavior of
-`value(null)`. Check the installed revision before using those features.
+`FieldComponentName` and the explicit clearing behavior of `value(null)` require version `0.2.0` or later.
 
 ### Quick start
 
@@ -205,12 +204,13 @@ argument list, such as `['maxlength' => 10, 'class' => ['form-control']]`. Named
 
 ## Documentation
 
-Use these guides to bind a field, configure controls and verify the rendered output.
+Practical guides for model-bound form fields, package checks, and upgrades.
 
-- [Installation](#installation)
-- [Control configuration](#semantic-control-factory)
-- [Quick start](#quick-start)
-- [Testing guide](https://github.com/ui-awesome/html-field/blob/main/docs/testing.md)
+- 📦 [Upgrade Guide](https://github.com/ui-awesome/html-field/blob/main/UPGRADE.md)
+- 🧪 [Testing Guide](https://github.com/ui-awesome/html-field/blob/main/docs/testing.md)
+
+The guides and the [API reference](https://yii2-framework.github.io/docs/extensions/html-field/reference/) generated
+from the PHPDoc in `src/` are published at <https://yii2-framework.github.io/docs/extensions/html-field/>.
 
 ## AI assistance
 

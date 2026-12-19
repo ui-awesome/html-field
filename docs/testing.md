@@ -76,14 +76,15 @@ composer mutation-static
 
 ## Repository quality checks
 
-CI runs actionlint, codespell, EditorConfig Checker, markdownlint-cli2, Prettier and yamllint through the
-[shared quality workflow](https://github.com/yii2-framework/actions/blob/v2.0.10/.github/workflows/quality.yml). The
-configuration lives in Yii2 Framework Actions; the repository keeps its own [`.editorconfig`](../.editorconfig).
+CI runs actionlint, codespell, EditorConfig Checker, markdownlint-cli2, Prettier and yamllint through the shared
+[yii2-framework/actions](https://github.com/yii2-framework/actions) quality workflow, at the version pinned in
+`.github/workflows/quality.yml`. Each tool uses the default configuration stored beside its action in that repository.
 
-The
-[shared Prettier configuration](https://github.com/yii2-framework/actions/blob/v2.0.10/actions/prettier/quality.json)
-wraps Markdown prose at 120 columns, preserves line breaks in `CHANGELOG.md` and leaves embedded code unchanged. To
-check formatting locally, pass a copy of the pinned configuration to Prettier.
+`.editorconfig` covers charset, line endings, indentation and trailing whitespace only. Prettier takes the remaining
+rules from the shared
+[`actions/prettier/quality.json`](https://github.com/yii2-framework/actions/blob/main/actions/prettier/quality.json):
+Markdown wraps prose at 120 columns (`proseWrap: always`), and `CHANGELOG.md` keeps its line breaks. To check formatting
+before pushing, pass a copy of that file to Prettier.
 
 ```bash
 prettier --check --config /path/to/quality.json '**/*.md' '**/*.{yml,yaml}'
