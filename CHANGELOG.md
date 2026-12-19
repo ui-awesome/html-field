@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.2.0 Under development
+## 0.2.0 December 19, 2026
 
 - chore: remove scaffold tooling and tailor HTML Field support metadata and checks to PHP Forge conventions with tagged CI pins.
 - fix: encode model error text once and require html-helper `^0.7.3` for supported rendering paths.
