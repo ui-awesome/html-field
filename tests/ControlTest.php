@@ -316,8 +316,7 @@ final class ControlTest extends TestCase
             new FieldData(
                 'Order[pay]',
                 'Payment',
-                required:
-                true,
+                required: true,
                 value: 'cash',
             ),
         );

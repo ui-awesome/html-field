@@ -115,9 +115,9 @@ $form = new FormFactory()
     ->submit(
         [
             'Checkout' => [
-                'email' => 'ada@example', 
-                'address' => ['city' => ''], 
-                'shipping' => 'express', 
+                'email' => 'ada@example',
+                'address' => ['city' => ''],
+                'shipping' => 'express',
                 'gift' => '1',
             ],
         ],
