@@ -515,7 +515,7 @@ final class ControlTest extends TestCase
                             ChoiceItem::tag()
                                 ->label('Our offers')
                                 ->value('offers'),
-                        )
+                        ),
                 )
                 ->render(),
             'Items of the data must not be added.',
@@ -694,7 +694,8 @@ final class ControlTest extends TestCase
                     new FieldData(
                         'notes',
                         'Notes',
-                        value: "\nfirst\n\n    indented <b>\n\n\nlast"),
+                        value: "\nfirst\n\n    indented <b>\n\n\nlast",
+                    ),
                 )
                 ->control(
                     TextArea::tag()

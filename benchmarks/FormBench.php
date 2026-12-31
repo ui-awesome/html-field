@@ -98,7 +98,7 @@ final readonly class FormBench
             options: [
                 'card' => 'Card',
                 'cash' => 'Cash',
-            ]
+            ],
         );
         $form[] = new FieldData(
             'SignUp[notes]',

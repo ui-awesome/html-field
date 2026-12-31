@@ -75,6 +75,7 @@ final class ControlProvider
             ' checked',
         ];
     }
+
     /**
      * Every control, without its markup.
      *

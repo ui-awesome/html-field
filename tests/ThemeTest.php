@@ -46,6 +46,7 @@ final class ThemeTest extends TestCase
             'Classes must accumulate, and any other attribute must be the one of the caller.',
         );
     }
+
     public function testAttributesOfTheCallerWinOverTheTheme(): void
     {
         $theme = Theme::of(
