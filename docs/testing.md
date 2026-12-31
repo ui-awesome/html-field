@@ -16,6 +16,7 @@ Tool references:
 - [OpenSSF Scorecard](https://github.com/ossf/scorecard) for repository security checks.
 - [PHPStan](https://phpstan.org/) for static analysis.
 - [PHPUnit](https://phpunit.de/) for unit tests.
+- [PHPBench](https://github.com/phpbench/phpbench) for the wall time of a rendered form.
 - [Prettier](https://prettier.io/) for Markdown and YAML formatting.
 - [Rector](https://github.com/rectorphp/rector) for automated refactoring.
 - [ShellCheck](https://www.shellcheck.net/) for shell scripts in workflows.
@@ -23,6 +24,15 @@ Tool references:
   reports.
 - [yamllint](https://github.com/adrienverge/yamllint) for YAML linting.
 - [zizmor](https://github.com/zizmorcore/zizmor) for GitHub Actions security audits.
+
+## Benchmarks (PHPBench)
+
+Measure the wall time of a form with twenty fields and of one text field. Times change with the machine, so compare two
+runs of the same one.
+
+```bash
+composer phpbench
+```
 
 ## Automated refactoring (Rector)
 
@@ -40,6 +50,9 @@ composer rector-check
 
 ## Coding standards (ECS)
 
+ECS uses PER Coding Style and the PHP 8.4 rules from `php-forge/coding-standard`. StyleCI uses the shared `.styleci.yml`
+from the same package.
+
 Check coding standards without modifying files.
 
 ```bash
@@ -56,7 +69,10 @@ composer ecs
 
 Verify that runtime dependencies are correctly declared in `composer.json`.
 
+CI installs Composer Require Checker as a separate tool. Install it once to run the check locally.
+
 ```bash
+composer global require maglnet/composer-require-checker
 composer check-dependencies
 ```
 
@@ -114,7 +130,7 @@ composer tests
 
 ## Workflow security checks
 
-The [shared security workflow](https://github.com/yii2-framework/actions/blob/v2.0.10/.github/workflows/security.yml)
+The [shared security workflow](https://github.com/yii2-framework/actions/blob/v2.0.11/.github/workflows/security.yml)
 runs zizmor in pedantic mode. Gitleaks uses its default rules and runs in CI only when `GITLEAKS_LICENSE` is available.
 
 Make zizmor available on `PATH` to audit the workflows locally with the same persona.

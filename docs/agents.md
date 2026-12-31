@@ -1,8 +1,8 @@
 # AI assistance
 
-The [`ui-awesome-html-field` skill](../skills/ui-awesome-html-field/SKILL.md) helps you bind a PHP form model to a
-control, trace theme and model overrides, and check the rendered label, hint and validation errors. The application
-supplies the model and runs validation. The skill does not require a Yii application.
+The [`ui-awesome-html-field` skill](../skills/ui-awesome-html-field/SKILL.md) helps you render a form field from typed
+data, choose its control, theme its parts, and check the label, the hint and the errors. The application supplies the
+data, from `ui-awesome/model` or from its own form model. The skill does not require a Yii application.
 
 ## Install in an application
 
@@ -67,23 +67,23 @@ confirms discovery.
 
 ```text
 $ui-awesome-html-field
-Bind an email control to a ContactForm email property. Include a hint and an error containing < and &.
-Render twice and check that the label targets the input, the hint ID occurs once in aria-describedby
-and the error is encoded once.
+Render the email field of a Contact class with an Email value object. Include a hint and an error containing < and &.
+Render twice and check that the label targets the input, that aria-describedby names the hint and the error once,
+and that the error is encoded once.
 ```
 
-### Diagnose an invalid configuration
+### Theme a form
 
 ```text
-My form model sets rows to 5 for a biography property. Show why the default text input fails at render time.
-Use the textarea control and verify that selecting it before or after binding gives the same HTML.
+Write a theme for the parts of ui-awesome/html-field with the classes of our design system.
+Show a text field, a checkbox and a list of radio buttons, each one valid and invalid, without changing the calls.
 ```
 
-### Preserve an option value
+### Feed a field from another form model
 
 ```text
-Use ui-awesome/html-field to bind a checkbox whose option value is "yes" to a matching model value.
-Derive a field with value(null). Verify that only the original is checked and both keep value="yes".
+Our forms are yii\base\Model classes. Render their fields with ui-awesome/html-field, without changing the models.
+Verify that an unchecked box sends "0" and that every error has the identifier that its control names.
 ```
 
 For an automatic selection check, try a field task without naming the skill. Compare it with an unrelated task, such as

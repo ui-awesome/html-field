@@ -2,51 +2,57 @@
 <svg viewBox="0 0 620 620" width="100%" height="580" xmlns="http://www.w3.org/2000/svg">
     <style>
         text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        .box-bg { fill: #e6f4ea; stroke: #a7cdb3; stroke-width: 1; }
-        .title { font-weight: 700; font-size: 14px; fill: #1a202c; }
-        .content { font-size: 11px; fill: #4a5568; }
+        .box-bg { fill: rgba(31, 136, 61, 0.1); }
+        .title { font-weight: 700; font-size: 14px; fill: #000000; }
+        .content { font-size: 11px; fill: #333333; }
+
+        @media (prefers-color-scheme: dark) {
+            .box-bg { fill: rgba(31, 136, 61, 0.2); }
+            .title { fill: #ffffff; }
+            .content { fill: #ffffff; }
+        }
     </style>
 
     <g>
         <rect class="box-bg" x="16" y="16" width="588" height="84" rx="6"/>
         <rect x="16" y="16" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="42">Error and Hint Rendering</text>
-        <text class="content" x="32" y="66">Per-property error and hint blocks with configurable tags and classes</text>
-        <text class="content" x="32" y="84">First error or all errors, plus valid and invalid state classes</text>
+        <text class="title" x="32" y="42">Accessible Markup</text>
+        <text class="content" x="32" y="66">Labels, hints and errors wired to their control with ARIA</text>
+        <text class="content" x="32" y="84">Groups of choices are a fieldset with a legend</text>
     </g>
     <g>
         <rect class="box-bg" x="16" y="116" width="588" height="84" rx="6"/>
         <rect x="16" y="116" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="142">Flexible Layout Templates</text>
-        <text class="content" x="32" y="166">Template, container and input container composition per field</text>
-        <text class="content" x="32" y="184">Labels can enclose checkbox and radio controls</text>
+        <text class="title" x="32" y="142">One Theme</text>
+        <text class="content" x="32" y="166">FieldPart names every element and state of a field</text>
+        <text class="content" x="32" y="184">A CSS framework is one match; the caller always wins</text>
     </g>
     <g>
         <rect class="box-bg" x="16" y="216" width="588" height="84" rx="6"/>
         <rect x="16" y="216" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="242">Form Model Binding</text>
-        <text class="content" x="32" y="266">Resolves id, name, label, hint and value from the form model</text>
-        <text class="content" x="32" y="284">Unknown properties fail fast with AttributeNotSet</text>
+        <text class="title" x="32" y="242">Typed Forms</text>
+        <text class="content" x="32" y="266">Name, value, texts and errors come from a typed form field</text>
+        <text class="content" x="32" y="284">Enums give the options, and ranges give the limits</text>
     </g>
     <g>
         <rect class="box-bg" x="16" y="316" width="588" height="84" rx="6"/>
         <rect x="16" y="316" width="4" height="84" fill="#1f883d"/>
         <text class="title" x="32" y="342">Immutable Fluent API</text>
-        <text class="content" x="32" y="366">Clone-based configuration keeps every derived field independent</text>
-        <text class="content" x="32" y="384">Reuse base field definitions safely across forms</text>
+        <text class="content" x="32" y="366">Every setter returns another field</text>
+        <text class="content" x="32" y="384">Share one themed field between requests</text>
     </g>
     <g>
         <rect class="box-bg" x="16" y="416" width="588" height="84" rx="6"/>
         <rect x="16" y="416" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="442">Per-Property Configuration</text>
-        <text class="content" x="32" y="466">The model configures the final control once per render</text>
-        <text class="content" x="32" y="484">Per-property settings override model binding</text>
+        <text class="title" x="32" y="442">Value Objects</text>
+        <text class="content" x="32" y="466">Shown as their text, and rebuilt from the request</text>
+        <text class="content" x="32" y="484">What a person typed is kept when it is not valid</text>
     </g>
     <g>
         <rect class="box-bg" x="16" y="516" width="588" height="84" rx="6"/>
         <rect x="16" y="516" width="4" height="84" fill="#1f883d"/>
-        <text class="title" x="32" y="542">Semantic Control Factory</text>
-        <text class="content" x="32" y="566">field.control.* registry resolved through application-scoped Config</text>
-        <text class="content" x="32" y="584">Immutable with() derivation registers or replaces controls</text>
+        <text class="title" x="32" y="542">Any Form Model</text>
+        <text class="content" x="32" y="566">Yii models and plain arrays can feed a field</text>
+        <text class="content" x="32" y="584">No framework is required</text>
     </g>
 </svg>
