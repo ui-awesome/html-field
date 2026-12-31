@@ -54,7 +54,8 @@ Follow them into the installed `ui-awesome/html` control and `ui-awesome/model` 
   `FieldPart::HINT` or `FieldPart::ERROR` is followed. When the same path appears twice on a page, give one field
   another `id()`.
 - Keep the hidden input of a checkbox and of a list before its control: it sends the empty choice.
-- Hide a label with a class on `FieldPart::LABEL`. With `label('')`, `aria-label` names the control.
+- Hide a label with a class on `FieldPart::LABEL`, or on `CHOICE_LABEL` for a checkbox or a radio button and `LEGEND`
+  for a list. With `label('')`, or a template without `{label}`, `aria-label` names the control.
 
 ## Verify the result
 

@@ -184,9 +184,11 @@ echo Field::tag()->theme($theme, Look::FLOATING)->field(new FieldData('email', '
 
 ## Fields of a Yii model
 
-Rendering needs only the data, so any form model can give it. This function reads a `yii\base\Model`:
+Rendering needs only the data, so any form model can give it. This function reads a `yii\base\Model`. It runs in a Yii
+application, where `$model` is the model of the form and `$field` is a `Field::tag()` with the theme:
 
 ```php
+use uiawesome\html\form\InputEmail;
 use uiawesome\model\form\{Field as FieldData, InputType};
 use yii\base\Model;
 use yii\helpers\Html;

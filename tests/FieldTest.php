@@ -383,11 +383,52 @@ final class FieldTest extends TestCase
         self::assertSame(
             <<<HTML
             <div>
-            <input id="name" name="name" type="text" aria-invalid="true">
+            <input id="name" name="name" type="text" aria-invalid="true" aria-label="Name">
             </div>
             HTML,
             $field->template('{control}')->render(),
-            'Elements that the template omits must not be described.',
+            'Elements that the template omits must not be described, and the control keeps a name.',
+        );
+    }
+
+    public function testTemplateWithoutLabelKeepsTheNameOfTheControl(): void
+    {
+        $text = Field::tag()->field(new FieldData('name', 'Name'))->template('{control}');
+        $list = new FieldData(
+            'topics',
+            'Topics',
+            type: InputType::SELECT,
+            multiple: true,
+            options: ['news' => 'News'],
+        );
+
+        self::assertSame(
+            <<<HTML
+            <div>
+            <label for="name">Name<input id="name" name="name" type="text"></label>
+            </div>
+            HTML,
+            $text->enclosedByLabel()->render(),
+            'Label around the control must name it.',
+        );
+        self::assertSame(
+            <<<HTML
+            <div>
+            <input name="gift" type="hidden" value="0">
+            <input id="gift" name="gift" type="checkbox" value="1">
+            <label for="gift">Gift</label>
+            </div>
+            HTML,
+            Field::tag()
+                ->field(new FieldData('gift', 'Gift', type: InputType::CHECKBOX))
+                ->template('{control}')
+                ->render(),
+            'Label beside a checkbox must name it.',
+        );
+        self::assertStringStartsWith(
+            '<fieldset aria-label="Topics">',
+            Field::tag()->field($list)->enclosedByLabel()->template('{control}')->render(),
+            'List without its legend must keep a name.',
         );
     }
 

@@ -15,7 +15,7 @@ across several releases, apply them in order, oldest first.
 
    ```bash
    composer remove --no-update ui-awesome/form-model ui-awesome/html-attribute ui-awesome/html-contracts ui-awesome/html-interop ui-awesome/html-mixin
-   composer require ui-awesome/html-field:^0.3
+   composer require ui-awesome/html-field:^0.3 --with-all-dependencies
    ```
 
    If `composer.json` lists `ui-awesome/html`, `ui-awesome/html-core`, `ui-awesome/html-helper` or `ui-awesome/model`,
@@ -69,7 +69,7 @@ across several releases, apply them in order, oldest first.
   | `config($config, $context)`                                                  | `theme($theme)`                                                     |
   | `FieldComponentName`, `ControlLayout`                                        | `FieldPart`                                                         |
   | `validClass()`, `invalidClass()`                                             | `part()` with `FieldPart::VALID` or `FieldPart::INVALID`            |
-  | `labelClass()`, `labelAttributes()`                                          | `part()` with `FieldPart::LABEL`                                    |
+  | `labelClass()`, `labelAttributes()`                                          | `part()` with `FieldPart::LABEL`, `CHOICE_LABEL` or `LEGEND`        |
   | `labelFor()`                                                                 | Remove it                                                           |
   | `containerClass()`, `hintClass()`, `errorClass()`, and their `*Attributes()` | `part()` with `FieldPart::WRAPPER`, `HINT` or `ERROR`               |
   | `prefixClass()`, `suffixClass()`, and their `*Attributes()`                  | `part()` with `FieldPart::PREFIX` or `SUFFIX`                       |
@@ -81,8 +81,9 @@ across several releases, apply them in order, oldest first.
   | `AttributeNotSet`                                                            | `InvalidArgumentException`, thrown by `Form::field()`               |
   | `#[FieldConfig]`, `InvalidFieldConfig`                                       | The calls on the field that renders the property                    |
 
-- **Sets `template()`.** Use the tokens `{label}`, `{control}`, `{hint}` and `{error}`. `{field}`, `{prefix}` and
-  `{suffix}` no longer exist in it.
+- **Sets `template()` or `inputTemplate()`.** The template now covers the whole field. Use the tokens `{label}`,
+  `{control}`, `{hint}` and `{error}`: `{input}` is `{control}`, and a hint or an error without its token is left out.
+  `{field}`, `{prefix}` and `{suffix}` no longer exist in it.
 - **Passes markup as a string to `prefix()`, `suffix()`, `label()` or `hint()`.** It is encoded. Pass an element, such
   as `Strong::tag()->content('$')`.
 - **Handles the submitted data of a checkbox or a multiple choice.** A hidden input sends `0` for a checkbox of a `bool`

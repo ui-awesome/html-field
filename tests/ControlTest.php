@@ -46,6 +46,34 @@ use function substr_count;
  */
 final class ControlTest extends TestCase
 {
+    public function testCheckboxListGivesItsFormToTheInputs(): void
+    {
+        $data = new FieldData(
+            'topics',
+            'Topics',
+            type: InputType::SELECT,
+            multiple: true,
+            options: ['news' => 'News'],
+        );
+
+        self::assertSame(
+            <<<HTML
+            <fieldset>
+            <legend>
+            Topics
+            </legend>
+            <input name="topics" type="hidden" value="" form="order">
+            <div id="topics">
+            <input id="topics-0" name="topics[]" type="checkbox" value="news" form="order">
+            <label for="topics-0">News</label>
+            </div>
+            </fieldset>
+            HTML,
+            Field::tag()->field($data)->attributes(['form' => 'order'])->render(),
+            'Inputs must belong to the form, and the element around them has no form.',
+        );
+    }
+
     public function testCheckboxListShowsSeveralChoices(): void
     {
         $data = new FieldData(

@@ -324,10 +324,15 @@ final class Field extends BaseTag
 
         $label = Html::content($this->label ?? $data->label);
 
+        // A checkbox, a radio button and an enclosed control have the label with them. The legend of a list and any
+        // other label need the token.
+        $joined = $control instanceof AbstractChoiceList === false
+            && ($control instanceof CheckedStateInterface || $this->enclosedByLabel);
+
         $aria = [
             'aria-describedby' => $description,
             'aria-invalid' => $data->errors === [] || $control instanceof InputRadio ? null : 'true',
-            'aria-label' => $label === '' ? $data->label : null,
+            'aria-label' => $label !== '' && ($joined || str_contains($template, '{label}')) ? null : $data->label,
         ];
 
         if ($control instanceof AbstractChoiceList) {
@@ -722,11 +727,15 @@ final class Field extends BaseTag
             $selected = self::valuesOf($data);
         }
 
+        // The inputs belong to a form, not the element around them.
+        $input['form'] = $attributes['form'] ?? null;
+
         $list = $list
             ->attributes(
                 [
                     ...$attributes,
                     'aria-describedby' => null,
+                    'form' => null,
                     'name' => $name,
                 ],
             )
