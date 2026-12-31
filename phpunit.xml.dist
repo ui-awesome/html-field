@@ -11,7 +11,7 @@
   stopOnFailure="false"
 >
   <testsuites>
-    <testsuite name="UIAwesome-HTML-Field">
+    <testsuite name="Field">
       <directory>tests</directory>
     </testsuite>
   </testsuites>

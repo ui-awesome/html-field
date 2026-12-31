@@ -1,65 +1,64 @@
 ---
 name: ui-awesome-html-field
-description: Use when binding PHP form models to immutable fields, choosing controls or debugging labels, hints, errors and theme recipes with ui-awesome/html-field. Exclude standalone HTML tags, validation rules, persistence and Yii ActiveForm widgets.
+description: Use when rendering PHP form fields with ui-awesome/html-field from typed form data, choosing controls, theming field parts, or debugging labels, hints, errors and ARIA references. Exclude standalone HTML tags, validation rules, persistence and Yii ActiveForm widgets.
 license: BSD-3-Clause
 ---
 
-# Render model-bound HTML fields
+# Render form fields from typed data
 
-Check the installed `ui-awesome/html-field` path, version and reference against the lockfile and actual source. This
-package targets PHP `^8.3`. Follow `UIAwesome\Html\Field\Field` into `src/Base/AbstractField.php` and inspect the
-installed form model and control when their behavior matters. Use guides and tests from the same revision if available.
+Check the installed `ui-awesome/html-field` path, version and reference against the lockfile and the source. This
+package targets PHP `^8.4`. It has three files: `src/Field.php`, `src/FieldPart.php` and `src/exception/Message.php`.
+Follow them into the installed `ui-awesome/html` control and `ui-awesome/model` form when their behavior matters.
 
-## Bind the property and choose a control
+## Give a field its data
 
-- Start with `Field::tag()->formModel($form)->property('email')` for a `UIAwesome\FormModel\FormModelInterface`. Retain
-  each returned instance. The default control is text. An incomplete binding renders an empty string. An unknown
-  property raises `AttributeNotSet` once both the model and a nonempty property are present.
-- Binding derives the ID, name, label, hint and hint ID. Set local overrides after binding. The field keeps the model
-  object, so later model errors are visible at render time.
-- Use `control('email')` for a semantic control or `input()` for a prepared control implementing both
-  `AttributesInterface` and `RenderableInterface`. Compose options and choice items with `ui-awesome/html`.
-- `Factory\ControlFactory` handles `field.control.<type>` for `checkbox`, `checkbox-list`, `email`, `password`, `radio`,
-  `radio-list`, `select`, `text` and `textarea`. Derive a factory with `with()` and pass it to the application-scoped
-  `Config`. Use a nonempty type without dots or whitespace. Class definitions must implement `FormControlInterface`. The
-  factory calls `::tag()` for `BaseTag` subclasses to preserve their defaults. A closure receives the component context
-  and must return a form control. Expect `ControlNotFound` for an unregistered context and `InvalidControl` for an
-  incompatible result.
+- Start with `Field::tag()->field($data)`, where `$data` is a `uiawesome\model\form\Field`.
+  `Form::field('address.city')` creates it. Retain each returned instance: every setter returns another field, and a
+  field without data throws `LogicException`.
+- For another form model, create the data with `new \uiawesome\model\form\Field(name: ..., label: ..., value: ...)`. Do
+  not add a dependency on the host to the package.
+- The value always comes from the data. Use `Form::fill()` for initial values and `Form::withError()` for the error of a
+  service. The widget has no setter for them.
+- Pass objects with a string form, enums or scalars as the value. Never read the properties of a value object. An object
+  without a string form throws `InvalidArgumentException`.
 
-## Preserve value and configuration precedence
+## Choose the control
 
-- Omitting `value()` reads the model. Explicit `value(null)` suppresses fallback and clears selections. Keep a checkbox
-  or radio option's own value separate from its checked state. Pass multi-value selections through the control's
-  `value()`. For `TextArea`, explicit null clears existing content through `ClearableContentInterface`, while a bound
-  string appends to existing content.
-- The field applies the model's `getFieldConfig($property)` entries once per render to the final control, after binding.
-  This step stays strict even with a non-strict theme. It can override a fluent value, the ID, placeholder or checked
-  state. Keep layout methods on the field or its theme.
-- Key entries by method name. A non-array value supplies one argument. A list supplies positional arguments. Wrap a
-  single array argument in a list, as in `['attributes' => [['data-id' => '42']]]`. Empty or non-string keys and named
-  argument arrays raise `InvalidFieldConfig`. An unavailable control method raises
-  `UIAwesome\Html\Core\Exception\ConfigException` at render time. Check field diagnostics against `Exception\Message`.
+- Without `control()`, the type of the data decides. Pass a class, such as `control(RadioList::class)`, to receive the
+  options of the data. Pass an instance only when it brings its own options: the field does not add any.
+- A nested object, or a list that is not a choice or files, throws `LogicException`. Render each field or item, such as
+  `items.0.sku`.
+- `attributes()`, `class()`, `id()` and the setters of global attributes belong to the control. Use `false` to drop a
+  suggested boolean attribute: `attributes(['required' => false])`.
+- Set `autocomplete` and `inputmode` where the field is rendered: the type does not tell their meaning. The type gives
+  `step`: `any` for a `float`, `1` for a time with seconds and none for an `int`. Add `required` to a checkbox only when
+  a person must check it.
 
-## Trace layout and accessible output
+## Theme the parts
 
-- Match `Values\FieldComponentName` backing values against the context's component string. Custom names remain strings.
-  The default factory requires the `field.control.` prefix. A custom base may need a matching factory.
-- When applying `config()`, a supplied input uses `field.control`. Semantic controls use `field.control.<type>`. At
-  render time `ControlLayout` resolves `field.label` for both. Only semantic controls add `field.input-container.<type>`
-  and `field.label.<type>`. Local layout settings take precedence, including `notLabel(false)` and per-key attributes.
-- `HasInputContainer` optionally wraps the label and control. `HasInputTemplate` arranges `{label}` and `{input}` inside
-  the outer template's `{field}`. Single checkboxes and radios default to input first. With `CanBeEnclosedByLabel`, keep
-  a single control rendered once and its label text escaped. The default label target follows the final control ID.
-  Choice lists keep a separate group label without `for` and handle enclosure on their items.
-- `HasHint` encodes strings and preserves trusted renderable markup. Automatic `aria-describedby` needs nonempty
-  content, a hint element, `{hint}` and a nonempty hint ID without HTML whitespace. `hintTag(false)` keeps the text
-  without creating a reference. `hintId()` wins over hint attributes. Preserve control token order, remove duplicates
-  and append a missing hint ID. Explicit field attributes and then model configuration can replace this association.
-- `HasError` encodes model errors and displays the first by default. Use `showAllErrors()` for all messages.
-  `errorContent()` is a fallback. `HasValidateClass` styles the control using the model's error and validation state.
+- Build the look with `Theme::of(FieldPart::class, ...)` and give it to one field that the application shares:
+  `Field::tag()->theme($theme)`. An answer is CSS classes or attributes; the closure of a recipe does not run for a
+  part.
+- Change one element with `part(FieldPart::WRAPPER, 'column')`. The caller wins, classes accumulate, and `null` removes
+  an attribute of the theme. The order of the calls does not matter.
+- `CHOICE`, `INPUT_GROUP` and `RANGE` are rendered only when they have attributes. `VALID` and `INVALID` join the part
+  of the control. `LEGEND` replaces `LABEL` for lists, and `CHOICE_LABEL` belongs to checkboxes and radio buttons.
+- To change the order or the template of a whole field, use a recipe for an enum of the application and pass its case to
+  `theme($theme, Look::FLOATING)`.
+
+## Keep the references
+
+- A `string` is text and is encoded in `label()`, `hint()`, `prefix()` and `suffix()`. Pass an element, or trusted
+  markup in a `uiawesome\html\core\Markup`, for anything else, and purify markup that comes from users.
+- Do not write `for`, `aria-describedby` or `aria-invalid` by hand. An identifier that the caller sets on
+  `FieldPart::HINT` or `FieldPart::ERROR` is followed. When the same path appears twice on a page, give one field
+  another `id()`.
+- Keep the hidden input of a checkbox and of a list before its control: it sends the empty choice.
+- Hide a label with a class on `FieldPart::LABEL`, or on `CHOICE_LABEL` for a checkbox or a radio button and `LEGEND`
+  for a list. With `label('')`, or a template without `{label}`, `aria-label` names the control.
 
 ## Verify the result
 
-Render with the installed dependencies. Check exact markup, encoded text, label targets and description tokens. Compare
-the original field with a derived field and render both twice. Exercise invalid configuration or explicit null when
-relevant. In the package checkout, run `composer tests` and `composer static` for changes to field behavior.
+Render with the installed dependencies. Check the exact markup, the encoded text, that every `for` and
+`aria-describedby` names an element, and that identifiers are unique. Submit invalid and then valid input, and compare a
+derived field with the original one. In the package checkout, run `composer tests` and `composer static`.
